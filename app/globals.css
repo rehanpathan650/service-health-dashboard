@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #f6f7f9;
+  --color-panel: #ffffff;
+  --color-raised: #f1f3f6;
+  --color-line: #e2e6eb;
+  --color-line-strong: #c9d0d9;
+  --color-ink: #0f1a2a;
+  --color-muted: #566274;
+
+  /* The one interaction color: links, focus, selected controls, single-series charts. */
+  --color-accent: #2453c6;
+  --color-accent-strong: #1b41a0;
+  --color-accent-soft: #edf2fd;
+
+  /* Service health only. Always paired with an icon and a word. */
+  --color-healthy: #17703f;
+  --color-healthy-soft: #e9f5ee;
+  --color-watch: #8f5200;
+  --color-watch-soft: #fdf3df;
+  --color-attention: #b3261e;
+  --color-attention-soft: #fdeeec;
+
+  --shadow-panel: 0 1px 2px rgb(15 26 42 / 0.05);
+}
+
+@layer base {
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+  button:not(:disabled),
+  summary,
+  select {
+    @apply cursor-pointer;
+  }
+}
+
+@utility panel {
+  @apply rounded-lg border border-line bg-panel shadow-panel;
+}
+
+@utility control {
+  @apply h-9 w-full min-w-0 rounded-md border border-line-strong bg-panel px-2.5 text-sm text-ink transition-colors placeholder:text-muted hover:border-muted focus:border-accent disabled:cursor-not-allowed disabled:border-line disabled:bg-raised disabled:text-muted;
+}
+
+@utility btn-secondary {
+  @apply inline-flex h-9 items-center justify-center gap-1.5 rounded-md border border-line-strong bg-panel px-3 text-sm font-medium whitespace-nowrap text-ink transition-colors hover:bg-raised active:bg-line disabled:border-line disabled:text-muted/70 disabled:hover:bg-panel;
+}
+
+@utility text-link {
+  @apply rounded-sm font-medium text-accent underline-offset-4 hover:text-accent-strong hover:underline;
+}
